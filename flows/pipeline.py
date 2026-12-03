@@ -1,4 +1,5 @@
 from prefect import flow
+from flows.git_tasks import clone_or_update_project
 from flows.tasks import (
     prepare_data_task,
     train_model_task,
@@ -26,6 +27,7 @@ def evaluate_flow():
 
 @flow(name="all")
 def all_flow():
+    clone_or_update_project()
     train_flow()
     return evaluate_flow()
 
