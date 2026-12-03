@@ -96,3 +96,13 @@ def test_load_model_missing_file(tmp_path):
 
     with pytest.raises(FileNotFoundError):
         load_model(str(path))
+
+
+def test_save_model_invalid_path():
+    model = train_model(
+        np.array([[0, 0], [1, 1], [2, 2], [3, 3]]),
+        np.array([0, 0, 1, 1])
+    )
+
+    with pytest.raises(Exception):
+        save_model(model, "/chemin_inexistant/model.joblib")
